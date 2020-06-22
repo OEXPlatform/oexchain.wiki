@@ -1,12 +1,12 @@
 ### General Resources
 
-[Fractal Official Website](http://oex.com/)
+[OEXChain Official Website](http://oex.com/)
 
-[Fractal Blog](http://oex.com/blog.html)
+[OEXChain Blog](http://oex.com/blog.html)
 
 ### Install and build
 
-[Installing Fractal](https://github.com/oexplatform/oexchain/wiki/Build-OEX)
+[Installing OEXChain](https://github.com/oexplatform/oexchain/wiki/Build-OEX)
 
 ### Usage
 
