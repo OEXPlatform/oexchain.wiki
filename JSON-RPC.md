@@ -20,31 +20,31 @@
     - [account_getSnapshotLast](#account_getSnapshotLast)
     - [account_getSnapshotTime](#account_getSnapshotTime)
 
-  - **ft**
+  - **oex**
 
-    - [ft_sendRawTransaction](#ft_sendRawTransaction)
-    - [ft_getTransactionByHash](#ft_getTransactionByHash)
-    - [ft_getInternalTxByHash](#ft_getInternalTxByHash)
-    - [ft_getTransactionReceipt](#ft_getTransactionReceipt)
-    - [ft_getTxsByAccount](#ft_getTxsByAccount)
-    - [ft_getInternalTxByAccount](#ft_getInternalTxByAccount)
-    - [ft_getTxsByBloom](#ft_getTxsByBloom)
-    - [ft_getInternalTxByBloom](#ft_getInternalTxByBloom)
-    - [ft_getTransactions](#ft_getTransactions)
-    - [ft_getCurrentBlock](#ft_getCurrentBlock)
-    - [ft_getBlockByHash](#ft_getBlockByHash)
-    - [ft_getBlockByNumber](#ft_getBlockByNumber)
-    - [ft_getBlockAndResultByNumber](#ft_getBlockAndResultByNumber)
-    - [ft_getBadBlocks](#ft_getBadBlocks)
-    - [ft_gasPrice](#ft_gasprice)
-    - [ft_call](#ft_call)
-    - [ft_estimateGas](#ft_estimateGas)
-    - [ft_getChainConfig](#ft_getChainConfig)
-    - [ft_newFilter](#ft_newFilter)
-    - [ft_getFilterChanges](#ft_getFilterChanges)
-    - [ft_newPendingTransactionFilter](#ft_newPendingTransactionFilter)
-    - [ft_newBlockFilter](#ft_newBlockFilter)
-    - [ft_uninstallFilter](#ft_uninstallFilter)
+    - [oex_sendRawTransaction](#oex_sendRawTransaction)
+    - [oex_getTransactionByHash](#oex_getTransactionByHash)
+    - [oex_getInternalTxByHash](#oex_getInternalTxByHash)
+    - [oex_getTransactionReceipt](#oex_getTransactionReceipt)
+    - [oex_getTxsByAccount](#oex_getTxsByAccount)
+    - [oex_getInternalTxByAccount](#oex_getInternalTxByAccount)
+    - [oex_getTxsByBloom](#oex_getTxsByBloom)
+    - [oex_getInternalTxByBloom](#oex_getInternalTxByBloom)
+    - [oex_getTransactions](#oex_getTransactions)
+    - [oex_getCurrentBlock](#oex_getCurrentBlock)
+    - [oex_getBlockByHash](#oex_getBlockByHash)
+    - [oex_getBlockByNumber](#oex_getBlockByNumber)
+    - [oex_getBlockAndResultByNumber](#oex_getBlockAndResultByNumber)
+    - [oex_getBadBlocks](#oex_getBadBlocks)
+    - [oex_gasPrice](#oex_gasprice)
+    - [oex_call](#oex_call)
+    - [oex_estimateGas](#oex_estimateGas)
+    - [oex_getChainConfig](#oex_getChainConfig)
+    - [oex_newFilter](#oex_newFilter)
+    - [oex_getFilterChanges](#oex_getFilterChanges)
+    - [oex_newPendingTransactionFilter](#oex_newPendingTransactionFilter)
+    - [oex_newBlockFilter](#oex_newBlockFilter)
+    - [oex_uninstallFilter](#oex_uninstallFilter)
 
   - **dpos**
 
@@ -467,7 +467,7 @@ Get asset information by asset name.
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAssetInfoByName","params":["ftoken"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAssetInfoByName","params":["oextoken"],"id":1}' http://localhost:8545
 
 // Result
 
@@ -478,8 +478,8 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
         "assetId": 0,
         "number": 0,
         "stats": 591,
-        "assetName": "ftoken",
-        "symbol": "ft",
+        "assetName": "oextoken",
+        "symbol": "oex",
         "amount": 10000000000000000000000000000,
         "decimals": 18,
         "founder": "oex.founder",
@@ -524,8 +524,8 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
         "assetId": 0,
         "number": 0,
         "stats": 591,
-        "assetName": "ftoken",
-        "symbol": "ft",
+        "assetName": "oextoken",
+        "symbol": "oex",
         "amount": 10000000000000000000000000000,
         "decimals": 18,
         "founder": "oex.founder",
@@ -709,7 +709,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_sendRawTransaction
+#### oex_sendRawTransaction
 
 Creates new message call transaction for signed transactions.
 
@@ -726,7 +726,7 @@ Creates new message call transaction for signed transactions.
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_sendRawTransaction","params":["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_sendRawTransaction","params":["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"],"id":1}' http://localhost:8545
 
 // Result
 
@@ -740,7 +740,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getTransactionByHash
+#### oex_getTransactionByHash
 
 Returns the information about a transaction requested by transaction hash.
 
@@ -777,7 +777,7 @@ Returns the information about a transaction requested by transaction hash.
 
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"ft_getTransactionByHash","params":["0xeb701c7159e270f3ae9f209951ded94896ced101a0bb9c6b40729e3d57d1067b"],"id": 1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"oex_getTransactionByHash","params":["0xeb701c7159e270f3ae9f209951ded94896ced101a0bb9c6b40729e3d57d1067b"],"id": 1}' http://localhost:8545
 
 // Result
 
@@ -814,7 +814,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":
 
 ---
 
-#### ft_getInternalTxByHash
+#### oex_getInternalTxByHash
 
 Returns the information about a internal transaction requested by transaction hash.
 _Note:_ That the internal transaction is available for use flag `--contractlog=true`.
@@ -851,7 +851,7 @@ _Note:_ That the internal transaction is available for use flag `--contractlog=t
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getInternalTxByHash","params":["0x3b8d4a177058d16fe2324cd3c442da723470fff1889c563a27555c9cb5f14adb"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getInternalTxByHash","params":["0x3b8d4a177058d16fe2324cd3c442da723470fff1889c563a27555c9cb5f14adb"],"id":1}' http://localhost:8545
 
 // Result
 
@@ -893,7 +893,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getTransactionReceipt
+#### oex_getTransactionReceipt
 
 Returns the receipt of a transaction by transaction hash.
 
@@ -941,7 +941,7 @@ _Note:_ That the receipt is not available for pending transactions.
 
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"ft_getTransactionReceipt","params":["0x01c746c5a181088c14e7e6f43739d0dc3db423f6b2cfa102d4549f338514a804"],"id": 1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"oex_getTransactionReceipt","params":["0x01c746c5a181088c14e7e6f43739d0dc3db423f6b2cfa102d4549f338514a804"],"id": 1}' http://localhost:8545
 
 // Result
 
@@ -1010,7 +1010,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":
 
 ---
 
-#### ft_getTxsByAccount
+#### oex_getTxsByAccount
 
 Returns an array of transaction hashes matching a given account in range of blocks.
 
@@ -1035,7 +1035,7 @@ Returns an array of transaction hashes matching a given account in range of bloc
 
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getTxsByAccount","params":["walletservice.u9","2351865",1048],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getTxsByAccount","params":["walletservice.u9","2351865",1048],"id":1}' http://localhost:8545
 
 // Result
 
@@ -1058,7 +1058,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getInternalTxByAccount
+#### oex_getInternalTxByAccount
 
 Returns an array of internal transaction matching a given account in range of blocks.
 
@@ -1074,7 +1074,7 @@ _Note:_ That the internal transaction is available for use flag `--contractlog=t
 
 - `Array` - array of internal actions
 
-  - see [ft_getInternalTxByHash](#ft_getInternalTxByHash) response
+  - see [oex_getInternalTxByHash](#oex_getInternalTxByHash) response
 
 ##### Example
 
@@ -1082,7 +1082,7 @@ _Note:_ That the internal transaction is available for use flag `--contractlog=t
 
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getInternalTxByAccount","params":["tcontract5",14563,10],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getInternalTxByAccount","params":["tcontract5",14563,10],"id":1}' http://localhost:8545
 
 // Result
 
@@ -1126,7 +1126,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getTxsByBloom
+#### oex_getTxsByBloom
 
 Returns an array of transaction hashes matching a given bloom in range of blocks.
 
@@ -1138,14 +1138,14 @@ Returns an array of transaction hashes matching a given bloom in range of blocks
 
 ##### Response
 
-See [ft_getTxsByAccount](#ft_getTxsByAccount) parameters
+See [oex_getTxsByAccount](#oex_getTxsByAccount) parameters
 
 ##### Example
 
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getTxsByBloom","params":["0x013...",14563,10],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getTxsByBloom","params":["0x013...",14563,10],"id":1}' http://localhost:8545
 
 // Result
 
@@ -1169,7 +1169,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getInternalTxByBloom
+#### oex_getInternalTxByBloom
 
 Returns an array of internal transaction matching a given bloom in range of blocks.
 
@@ -1185,14 +1185,14 @@ _Note:_ That the internal transaction is available for use flag `--contractlog=t
 
 - `Array` - array of internal actions
 
-  - see [ft_getInternalTxByHash](#ft_getInternalTxByHash) response
+  - see [oex_getInternalTxByHash](#oex_getInternalTxByHash) response
 
 ##### Example
 
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getInternalTxByBloom","params":["0x013...",10,5],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getInternalTxByBloom","params":["0x013...",10,5],"id":1}' http://localhost:8545
 
 // Result
 
@@ -1236,7 +1236,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getTransactions
+#### oex_getTransactions
 
 Returns transactions by hashes.
 
@@ -1253,7 +1253,7 @@ Returns transactions by hashes.
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d `{"jsonrpc":"2.0","method":"ft_getTransactions","params":[["0x068f322f62edf4686c65060ce2d7c78d1404f391950e4ea93588d9d4cf4f8724",
+curl -X POST -H "Content-Type: application/json" -d `{"jsonrpc":"2.0","method":"oex_getTransactions","params":[["0x068f322f62edf4686c65060ce2d7c78d1404f391950e4ea93588d9d4cf4f8724",
 "0x82f7482c529e05909792911911656cd9b52ccc35d1a2d3d93130fac960dd2b48"]],"id":1}` http://localhost:8545
 
 // Result
@@ -1317,7 +1317,7 @@ curl -X POST -H "Content-Type: application/json" -d `{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getCurrentBlock
+#### oex_getCurrentBlock
 
 Returns information about the last block.
 
@@ -1354,7 +1354,7 @@ Returns information about the last block.
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getCurrentBlock","params":[true],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getCurrentBlock","params":[true],"id":1}' http://localhost:8545
 
 
 // Result
@@ -1393,7 +1393,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getBlockByHash
+#### oex_getBlockByHash
 
 Returns information about a block by hash.
 
@@ -1405,14 +1405,14 @@ Returns information about a block by hash.
 
 ##### Response
 
-See [ft_getCurrentBlock](#ft_getCurrentBlock) response
+See [oex_getCurrentBlock](#oex_getCurrentBlock) response
 
 ##### Example
 
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getBlockByHash","params":["0x8826a262034ea5adcdc07b802999d759e80c64d4fcfa465ecc3cb5cd36b46cc3", true],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getBlockByHash","params":["0x8826a262034ea5adcdc07b802999d759e80c64d4fcfa465ecc3cb5cd36b46cc3", true],"id":1}' http://localhost:8545
 
 // Result
 
@@ -1451,7 +1451,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getBlockByNumber
+#### oex_getBlockByNumber
 
 Returns information about a block by number.
 
@@ -1463,14 +1463,14 @@ Returns information about a block by number.
 
 ##### Response
 
-See [ft_getCurrentBlock](#ft_getCurrentBlock) response
+See [oex_getCurrentBlock](#oex_getCurrentBlock) response
 
 ##### Example
 
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getBlockByNumber","params":[2359076, false],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getBlockByNumber","params":[2359076, false],"id":1}' http://localhost:8545
 
 
 // Result
@@ -1511,7 +1511,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getBlockAndResultByNumber
+#### oex_getBlockAndResultByNumber
 
 Returns information about a block and receipts and internal transaction by number.
 
@@ -1522,10 +1522,10 @@ Returns information about a block and receipts and internal transaction by numbe
 ##### Response
 
 - `Object` - a object contain block, transaction, receipts,internal transaction.
-  - `block` see [ft_getCurrentBlock](#ft_getCurrentBlock) response
-  - `transaction` see [ft_getTransactionByHash](#ft_getTransactionByHash) response
-  - `receipts` see [ft_getTransactionReceipt](#ft_getTransactionReceipt) response
-  - `internal transaction` see [ft_getInternalTxByHash](#ft_getInternalTxByHash) response
+  - `block` see [oex_getCurrentBlock](#oex_getCurrentBlock) response
+  - `transaction` see [oex_getTransactionByHash](#oex_getTransactionByHash) response
+  - `receipts` see [oex_getTransactionReceipt](#oex_getTransactionReceipt) response
+  - `internal transaction` see [oex_getInternalTxByHash](#oex_getInternalTxByHash) response
 
 ##### Example
 
@@ -1533,7 +1533,7 @@ Returns information about a block and receipts and internal transaction by numbe
 
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"ft_getBlockAndResultByNumber","params":["14563"],"id": 1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"oex_getBlockAndResultByNumber","params":["14563"],"id": 1}' http://localhost:8545
 
 // Result
 
@@ -1599,7 +1599,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":
                         "GasUsed": 211180,
                         "GasAllot": [
                             {
-                                "name": "ftoken",
+                                "name": "oextoken",
                                 "gas": 7200,
                                 "typeId": 0
                             },
@@ -1662,7 +1662,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":
 
 ---
 
-#### ft_getBadBlocks
+#### oex_getBadBlocks
 
 Returns dose not insert blockchain blocks.
 
@@ -1673,7 +1673,7 @@ Returns dose not insert blockchain blocks.
 ##### Response
 
 - `Array` - list of blocks, or `null` if not found.
-  - `block` - see [ft_getCurrentBlock](#ft_getCurrentBlock) response
+  - `block` - see [oex_getCurrentBlock](#oex_getCurrentBlock) response
 
 ##### Example
 
@@ -1681,7 +1681,7 @@ Returns dose not insert blockchain blocks.
 
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"ft_getBadBlocks","params":[true],"id": 1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"oex_getBadBlocks","params":[true],"id": 1}' http://localhost:8545
 
 // Result
 
@@ -1719,7 +1719,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":
 
 ---
 
-#### ft_gasPrice
+#### oex_gasPrice
 
 Returns the current price per gas.
 
@@ -1735,7 +1735,7 @@ Returns the current price per gas.
 
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"ft_gasPrice","params":[],"id": 1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":"oex_gasPrice","params":[],"id": 1}' http://localhost:8545
 
 // Result
 
@@ -1749,7 +1749,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "method":
 
 ---
 
-#### ft_call
+#### oex_call
 
 Executes a new message call immediately without creating a transaction on the block chain.
 
@@ -1775,7 +1775,7 @@ Executes a new message call immediately without creating a transaction on the bl
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"id":1,"jsonrpc":"2.0","method":"ft_call","params":[{"actionType":0,"from":"testtest3","to":"testtest1","assetId":0,"gas":2000000,"gasPrice":1,"value":0,"data":"0x51c8c3f100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000001009"},"latest"]}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"id":1,"jsonrpc":"2.0","method":"oex_call","params":[{"actionType":0,"from":"testtest3","to":"testtest1","assetId":0,"gas":2000000,"gasPrice":1,"value":0,"data":"0x51c8c3f100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000001009"},"latest"]}' http://localhost:8545
 
 
 // Result
@@ -1788,13 +1788,13 @@ curl -X POST -H "Content-Type: application/json" -d '{"id":1,"jsonrpc":"2.0","me
 
 ---
 
-#### ft_estimateGas
+#### oex_estimateGas
 
 Generates and returns an estimate of how much gas is necessary to allow the transaction to complete.
 
 ##### Parameters
 
-See [ft_call](#ft_call) parameters
+See [oex_call](#oex_call) parameters
 
 ##### Response
 
@@ -1805,7 +1805,7 @@ See [ft_call](#ft_call) parameters
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d `{"jsonrpc":"2.0","method":"ft_estimateGas","params":[{"from":"tcontract5","to":"tcontract5","data":"","assetId":1,"actionType":517,"gas":20000000,"gasPrice":1,"value":0,"remark":"0x46620e39"}],"id":1}` http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d `{"jsonrpc":"2.0","method":"oex_estimateGas","params":[{"from":"tcontract5","to":"tcontract5","data":"","assetId":1,"actionType":517,"gas":20000000,"gasPrice":1,"value":0,"remark":"0x46620e39"}],"id":1}` http://localhost:8545
 
 // Result
 
@@ -1819,7 +1819,7 @@ curl -X POST -H "Content-Type: application/json" -d `{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getChainConfig
+#### oex_getChainConfig
 
 Returns information of blockchain config.
 
@@ -1839,7 +1839,7 @@ See [chain config](https://github.com/oexplatform/oexchain/wiki/%E5%88%9B%E4%B8%
 
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getChainConfig","params":[],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getChainConfig","params":[],"id":1}' http://localhost:8545
 
 // Result
 
@@ -1848,8 +1848,8 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
     "id": 1,
     "result": {
         "bootnodes": [
-            "fnode://7f06dd5bf47453e153272ff32e45c110c050ae43481e0b684cb7aac240bfeb80c92592b3afc133fcdb37a16356cb5d0ded5ff973fbb0dc8d6dda9962da1ba861@boot.t.ft.im:30000",
-            "fnode://cb49ad1ea7fd8e351603404394eb568a0c163195be4faf5730d609bf939fefb2105dec9e54828ade3623a92614c9d8a14a98030d2d2b7edd63896b36c6a42a5f@boot.t.ft.im:30001"
+            "fnode://7f06dd5bf47453e153272ff32e45c110c050ae43481e0b684cb7aac240bfeb80c92592b3afc133fcdb37a16356cb5d0ded5ff973fbb0dc8d6dda9962da1ba861@boot.t.oex.com:30000",
+            "fnode://cb49ad1ea7fd8e351603404394eb568a0c163195be4faf5730d609bf939fefb2105dec9e54828ade3623a92614c9d8a14a98030d2d2b7edd63896b36c6a42a5f@boot.t.oex.com:30001"
         ],
         "chainId": 100,
         "chainName": "oex",
@@ -1901,7 +1901,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
         "dposName": "oex.dpos",
         "snapshotInterval": 3600000,
         "feeName": "oex.fee",
-        "systemToken": "ftoken",
+        "systemToken": "oextoken",
         "sysTokenID": 0,
         "sysTokenDecimal": 18,
         "referenceTime": 1559620800000000000
@@ -1912,9 +1912,9 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_newFilter
+#### oex_newFilter
 
-Creates a filter - `Object`, based on filter options, to notify when the state changes (logs). To check if the state has changed, call [ft_getFilterChanges](#ft_getfilterchanges)
+Creates a filter - `Object`, based on filter options, to notify when the state changes (logs). To check if the state has changed, call [oex_getFilterChanges](#oex_getfilterchanges)
 
 A note on specifying topic filters:
 
@@ -1940,7 +1940,7 @@ Topics are order-dependent. A transaction with a log with topics [A, B] will be 
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_newFilter","params":[{"accounts":["oex.founder"],"topics":["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b"]}],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_newFilter","params":[{"accounts":["oex.founder"],"topics":["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b"]}],"id":1}' http://localhost:8545
 
 // Result
 
@@ -1954,7 +1954,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getFilterChanges
+#### oex_getFilterChanges
 
 Polling method for a filter, which returns an array of logs or hashes which occurred since last poll
 
@@ -1974,9 +1974,9 @@ Topics are order-dependent. A transaction with a log with topics [A, B] will be 
 
 ##### Response
 
-- For filters created with `ft_newBlockFilter` the return are block hashes (`DATA`, 32 Bytes), e.g. `["0x3454645634534..."]`.
-- For filters created with `ft_newPendingTransactionFilter`the return are transaction hashes (`DATA`, 32 Bytes), e.g. `["0x6345343454645..."]`.
-- For filters created with `ft_newFilter` logs are - `Object`s with following params:
+- For filters created with `oex_newBlockFilter` the return are block hashes (`DATA`, 32 Bytes), e.g. `["0x3454645634534..."]`.
+- For filters created with `oex_newPendingTransactionFilter`the return are transaction hashes (`DATA`, 32 Bytes), e.g. `["0x6345343454645..."]`.
+- For filters created with `oex_newFilter` logs are - `Object`s with following params:
   - `index`: `Quantity` - integer of the log index position in the block.
   - `txIndex`: `Quantity` - integer of the transactions index position log was created from.
   - `actionIndex:` `Quantity` - integer of the action index position log was created from.
@@ -1992,7 +1992,7 @@ Topics are order-dependent. A transaction with a log with topics [A, B] will be 
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getFilterChanges","params":["0xfce5a886e3550604059a5f3e404f8767"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_getFilterChanges","params":["0xfce5a886e3550604059a5f3e404f8767"],"id":1}' http://localhost:8545
 
 // Result
 
@@ -2020,9 +2020,9 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_newPendingTransactionFilter
+#### oex_newPendingTransactionFilter
 
-Creates a filter in the node, to notify when new pending transactions arrive. To check if the state has changed, call [ft_getFilterChanges](#ft_getfilterchanges)
+Creates a filter in the node, to notify when new pending transactions arrive. To check if the state has changed, call [oex_getFilterChanges](#oex_getfilterchanges)
 
 ##### Parameters
 
@@ -2037,7 +2037,7 @@ None
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_newPendingTransactionFilter","params":[],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_newPendingTransactionFilter","params":[],"id":1}' http://localhost:8545
 
 // Result
 
@@ -2051,9 +2051,9 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_newBlockFilter
+#### oex_newBlockFilter
 
-Creates a filter in the node, to notify when new block arrive. To check if the state has changed, call [ft_getFilterChanges](#ft_getfilterchanges)
+Creates a filter in the node, to notify when new block arrive. To check if the state has changed, call [oex_getFilterChanges](#oex_getfilterchanges)
 
 ##### Parameters
 
@@ -2069,7 +2069,7 @@ None
 
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_newBlockFilter","params":[],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_newBlockFilter","params":[],"id":1}' http://localhost:8545
 
 // Result
 
@@ -2081,9 +2081,9 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ```
 
-#### ft_uninstallFilter
+#### oex_uninstallFilter
 
-Uninstalls a filter with given id. Should always be called when watch is no longer needed. Additonally Filters timeout when they aren't requested with [ft_getFilterChanges](#ft_getfilterchanges) for a period of time.
+Uninstalls a filter with given id. Should always be called when watch is no longer needed. Additonally Filters timeout when they aren't requested with [oex_getFilterChanges](#oex_getfilterchanges) for a period of time.
 
 ##### Parameters
 
@@ -2098,7 +2098,7 @@ Uninstalls a filter with given id. Should always be called when watch is no long
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_uninstallFilter","params":["0xfce5a886e3550604059a5f3e404f8767"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"oex_uninstallFilter","params":["0xfce5a886e3550604059a5f3e404f8767"],"id":1}' http://localhost:8545
 
 // Result
 

@@ -10,7 +10,7 @@
 
 ### Usage
 
-[Private Network](https://github.com/oexplatform/oexchain/wiki/Private-Network)
+[Private Network](https://github.com/oexplatform/oexchain/wiki/%E5%A6%82%E4%BD%95%E6%90%AD%E5%BB%BAoexchain%E7%A7%81%E6%9C%89%E7%BD%91%E7%BB%9C)
 
 [Main Network](https://github.com/oexplatform/oexchain/wiki/Main-Network)
 
