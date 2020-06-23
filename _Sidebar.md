@@ -38,7 +38,7 @@
 
 ### Other Documents
 
-[如何搭建私有网络](https://github.com/oexplatform/oexchain/wiki/%E5%A6%82%E4%BD%95%E6%90%AD%E5%BB%BAFractal%E7%A7%81%E6%9C%89%E7%BD%91%E7%BB%9C)
+[如何搭建私有网络](https://github.com/oexplatform/oexchain/wiki/%E5%A6%82%E4%BD%95%E6%90%AD%E5%BB%BAoexchain%E7%A7%81%E6%9C%89%E7%BD%91%E7%BB%9C)
 
 [创世文件配置详解](https://github.com/oexplatform/oexchain/wiki/%E5%88%9B%E4%B8%96%E6%96%87%E4%BB%B6genesis.json%E8%AF%B4%E6%98%8E)
 
