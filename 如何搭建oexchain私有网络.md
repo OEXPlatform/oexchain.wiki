@@ -8,13 +8,13 @@
 注意：同步master分支
 
 ### 2:修改genesis.json文件中的矿工配置
-默认出块账号是oex.founder,我们需要将其对应的公钥修改为我们自己的公钥（在这之前需要有自己的公私钥对）；
+默认出块账号是oexchain.founder,我们需要将其对应的公钥修改为我们自己的公钥（在这之前需要有自己的公私钥对）；
 
 ```
 >cd build
 >vim genesis.json
 ```
-找到文件中的oex.founder，将其对应的pubKey修改为自己的公钥
+找到文件中的oexchain.founder，将其对应的pubKey修改为自己的公钥
 ### 3：启动自己的链(单节点)
 
 ```
@@ -38,7 +38,7 @@ timestamp=1558415232000000000 err="illegal candidate pubkey"
 这个错误的原因是我们还没配置矿工的私钥，只有配置私钥后矿工才能正确签名出块，所以还需要执行下面的命令才行：
 
 ```
->./oex miner -i ./data/oex.ipc setcoinbase "oex.founder" privateKey.txt
+>./oex miner -i ./data/oex.ipc setcoinbase "oexchain.founder" privateKey.txt
 >tail -f nohup.out  // 此时能看到开始正常出块了
 ```
 - privateKey.txt里存放的是私钥，注意私钥不需要带0x前缀，此命令执行完后记得删除privateKey.txt这个文件，以防私钥泄露
@@ -57,7 +57,7 @@ timestamp=1558415232000000000 err="illegal candidate pubkey"
 >cd bin
 >nohup ./oex --genesis=../genesis.json --datadir=./data/node1 --miner_start --contractlog --http_modules=fee,miner,dpos,account,txpool,oex >> node1.log &
 >tail -f node1.log    // 查看输出日志
->./oex miner -i ./data/node1/oex.ipc setcoinbase "oex.founder" privateKey.txt
+>./oex miner -i ./data/node1/oex.ipc setcoinbase "oexchain.founder" privateKey.txt
 ```
 - 再启动两个同步节点，P2P端口号分别配置为2019和2020，将其中一个节点的RPC开放给外界访问，需要将http_host设置为0.0.0.0（默认只能本机访问）， http_port端口为8080
 ```
