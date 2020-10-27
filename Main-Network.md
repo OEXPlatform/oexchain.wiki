@@ -34,7 +34,12 @@
 ```
 # nohup ./oex --genesis=../genesis.json --datadir=./mainnetData --contractlog --p2p_listenaddr :9090 --http_modules=fee,miner,dpos,account,txpool,oex >> mainnet.log &
 
+//如果是国内节点，可以用以下节点同步数据
 # ./oex --ipcpath mainnetData/oex.ipc p2p add fnode://39d9c0d40b01d5e588d492e3b528868d37b1fe69bdfb1fe502aee0b2ffa79cd30da464bf00883f0f511ad36c499414148b3104f058734ff6132d17e90e6bb222@47.95.192.213:9090
+
+//如果是海外节点，可以用以下节点同步数据
+# ./oex --ipcpath mainnetData/oex.ipc p2p add 
+fnode://7a0cbae6633e08e25511150a751ae317e501ed6dbec4aa495aaac43d50b2848dddfee089ceab144127e67f3b682e3b0dcbe2a1d52e7c29313c1bc9d996298aac@47.242.30.88:9090
 ```
 
 
