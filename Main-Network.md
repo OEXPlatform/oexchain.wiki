@@ -32,6 +32,7 @@
 
 
 ```
+// 9090端口号是P2P节点的端口，会同外部的节点进行连接，如果是在云服务器上跑的节点，记得开通此端口的TCP和UDP安全服务，否则外部节点可能无法同此节点连接
 # nohup ./oex --genesis=../genesis.json --datadir=./mainnetData --contractlog --p2p_listenaddr :9090 --http_modules=fee,miner,dpos,account,txpool,oex >> mainnet.log &
 
 //如果是国内节点，可以用以下节点同步数据
