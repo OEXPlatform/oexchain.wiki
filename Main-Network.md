@@ -32,15 +32,9 @@
 
 
 ```
-// 9090端口号是P2P节点的端口，会同外部的节点进行连接，如果是在云服务器上跑的节点，记得开通此端口的TCP和UDP安全服务，否则外部节点可能无法同此节点连接
 # nohup ./oex --genesis=../genesis.json --datadir=./mainnetData --contractlog --p2p_listenaddr :9090 --http_modules=fee,miner,dpos,account,txpool,oex >> mainnet.log &
 
-//如果是国内节点，可以用以下节点同步数据
 # ./oex --ipcpath mainnetData/oex.ipc p2p add fnode://39d9c0d40b01d5e588d492e3b528868d37b1fe69bdfb1fe502aee0b2ffa79cd30da464bf00883f0f511ad36c499414148b3104f058734ff6132d17e90e6bb222@47.95.192.213:9090
-
-//如果是海外节点，可以用以下节点同步数据
-# ./oex --ipcpath mainnetData/oex.ipc p2p add 
-fnode://7a0cbae6633e08e25511150a751ae317e501ed6dbec4aa495aaac43d50b2848dddfee089ceab144127e67f3b682e3b0dcbe2a1d52e7c29313c1bc9d996298aac@47.242.30.88:9090
 ```
 
 
@@ -60,3 +54,20 @@ fnode://7a0cbae6633e08e25511150a751ae317e501ed6dbec4aa495aaac43d50b2848dddfee089
 ./oex miner start -i ./mainnetData/oex.ipc
 ```
 此步完成后，节点便满足了参与出块的必要条件，等到竞选成功后便可出块
+
+#### 升级节点
+
+```
+# cd oexchain       // oexchain为公链代码根目录
+# git pull          // 获取最新代码
+# make              // 编译最新代码
+# cd build/bin  
+# kill <node_pid>     // 停止旧版本的节点进程，node_pid是节点的进程id
+# nohup ./oex --genesis=../genesis.json --datadir=./mainnetData --contractlog --p2p_listenaddr :9090 --http_modules=fee,miner,dpos,account,txpool,oex >> mainnet.log &
+# ./oex --ipcpath mainnetData/oex.ipc p2p add fnode://39d9c0d40b01d5e588d492e3b528868d37b1fe69bdfb1fe502aee0b2ffa79cd30da464bf00883f0f511ad36c499414148b3104f058734ff6132d17e90e6bb222@47.95.192.213:9090
+#./oex miner -i ./mainnetData/oex.ipc setcoinbase "<your_account>" privateKey.txt
+#./oex miner start -i ./mainnetData/oex.ipc
+```
+注意：
+- 替换以上<node_pid>和<your_account>为自己节点和账户的信息
+- 对于当前周期的出块节点，最好在本节点刚出块结束后进行升级，如此能获得最宽裕的升级时间(尽量不会影响本节点出块)，大约6分钟（20 * 6 * 3 = 360s）
