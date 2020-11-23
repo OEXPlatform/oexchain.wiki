@@ -64,10 +64,12 @@
 # cd build/bin  
 # kill <node_pid>     // 停止旧版本的节点进程，node_pid是节点的进程id
 # nohup ./oex --genesis=../genesis.json --datadir=./mainnetData --contractlog --p2p_listenaddr :9090 --http_modules=fee,miner,dpos,account,txpool,oex >> mainnet.log &
-# ./oex --ipcpath mainnetData/oex.ipc p2p add fnode://39d9c0d40b01d5e588d492e3b528868d37b1fe69bdfb1fe502aee0b2ffa79cd30da464bf00883f0f511ad36c499414148b3104f058734ff6132d17e90e6bb222@47.95.192.213:9090
-#./oex miner -i ./mainnetData/oex.ipc setcoinbase "<your_account>" privateKey.txt
-#./oex miner start -i ./mainnetData/oex.ipc
+# ./oex --ipcpath mainnetData/oex.ipc p2p add fnode://39d9c0d40b01d5e588d492e3b528868d37b1fe69bdfb1fe502aee0b2ffa79cd30da464bf00883f0f511ad36c499414148b3104f058734ff6132d17e90e6bb222@47.95.192.213:9090  // 执行此命令后，会开始同步区块
+#./oex miner -i ./mainnetData/oex.ipc setcoinbase "<your_account>" privateKey.txt   // 执行此命令后，日志中应该同步输出valid，而不是invalid，即表明执行成功
+#./oex miner start -i ./mainnetData/oex.ipc   // 执行此命令后，日志中同步输出valid，而不是invalid，即表明执行成功
 ```
 注意：
 - 替换以上<node_pid>和<your_account>为自己节点和账户的信息
 - 对于当前周期的出块节点，最好在本节点刚出块结束后进行升级，如此能获得最宽裕的升级时间(尽量不会影响本节点出块)，大约6分钟（20 * 6 * 3 = 360s）
+- 对于出块节点，观察轮到自己出块的时候，是否正常出块，如未正常出块，需定位问题
+ 
