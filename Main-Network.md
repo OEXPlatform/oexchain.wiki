@@ -25,6 +25,7 @@
 `make all`
 
 编译结束后`./build/bin`目录下将会有`oex` 和 `oexfinder` 两个可执行文件 
+> 注意有些用户编译时碰到文件格式问题，请执行make fmt后再编译
 
 #### 启动节点
 
@@ -39,21 +40,26 @@
 
 
 命令执行成功后，查看mainnet.log文件，正常情况下，节点将会批量同步主网的历史区块数据，直到跟上最新区块为止。
+> 日志中持续输出"blocks=1"的时候即表明已经跟上最新区块
 ##### 如果需要做出块节点，还需在`./build/bin`目录执行以下两步操作：
 
 第一步：
 ```
 ./oex miner -i ./mainnetData/oex.ipc setcoinbase "your_account" privateKey.txt
 ```
-- privateKey.txt里存放的是私钥，注意私钥不需要带0x前缀，此命令执行完后记得删除privateKey.txt这个文件，以防私钥泄露
+- privateKey.txt为bin目录下的文件，里面存放的是私钥，注意私钥不需要带0x前缀，此命令执行完后记得删除privateKey.txt这个文件，以防私钥泄露
 - 矿工重启后，以上配置私钥的命令需要重新执行才行
-
+- 此命令执行后，请在日志文件中查看下结果，若输出"valid"，则表示成功，若输出“invalid”，则表示失败
+ 
 第二步：
 
 ```
 ./oex miner start -i ./mainnetData/oex.ipc
 ```
+- 此命令执行后，请在日志文件中查看下结果，若输出"valid"，则表示成功，若输出“invalid”，则表示失败
+
 此步完成后，节点便满足了参与出块的必要条件，等到竞选成功后便可出块
+ 
 
 #### 升级节点
 
