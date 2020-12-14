@@ -1,3 +1,11 @@
+```
+服务器环境最低要求(Server environment minimum requirements)：
+系统版本(System version)： Ubuntu 18.04 64位
+带宽(Bandwidth)：10Mbps
+CPU(CPU):4核 
+硬盘(Hard disk):256G
+内存(Memory)：8GB
+```
 #### 运行环境搭建
 
 [Go](https://golang.org/) 版本:
