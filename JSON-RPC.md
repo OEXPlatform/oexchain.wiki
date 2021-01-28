@@ -547,7 +547,7 @@ Get account balance by account name and asset id.
 
 ##### Parameters
 
-- `String` - Name of the asset.
+- `String` - Name of the account.
 - `Quantity` - id of the asset.
 - `Quantity` - `0` calculate parent assets, or `1` calculate parent and child assets.
 
